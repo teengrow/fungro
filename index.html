@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funngro | Smart Teenagers meet Smart Companies</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --fun-green: #2ecc71; 
+            --fun-deep: #0b1221;  
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--fun-deep);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        h1, h2 { font-family: 'Space Grotesk', sans-serif; }
+
+        /* Premium Synchronized Animations */
+        .hub-container {
+            position: relative;
+            width: 200px; height: 200px;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .hub-node {
+            width: 140px; height: 140px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            position: relative; z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* The "Pulse" Ring - Breathes slowly */
+        .ring-pulse {
+            position: absolute;
+            inset: -10px;
+            border-radius: 50%;
+            border: 2px solid var(--fun-green);
+            opacity: 0;
+            animation: ring-breathe 3s ease-out infinite;
+        }
+
+        /* The "Velocity" Ring - Precise mechanical rotation */
+        .ring-velocity {
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top-color: var(--fun-green);
+            border-right-color: rgba(46, 204, 113, 0.2);
+            animation: rotate-velocity 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes ring-breathe {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { opacity: 0.4; }
+            100% { transform: scale(1.2); opacity: 0; }
+        }
+
+        @keyframes rotate-velocity {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hub-container:hover .hub-node {
+            background: rgba(255, 255, 255, 0.08);
+            transform: scale(1.1);
+            border-color: var(--fun-green);
+        }
+
+        /* Compact Header/Menu */
+        #menu-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 0;
+            background: var(--fun-deep); z-index: 60; overflow: hidden;
+            transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #menu-overlay.active { height: 320px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+
+        .sup-button {
+            position: fixed; bottom: 20px; right: 20px;
+            width: 50px; height: 50px; z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center bg-[#0b1221]/80 backdrop-blur-lg border-b border-white/5">
+        <img src="fun.jpg" alt="Logo" class="h-7">
+        <div class="flex items-center gap-6">
+            <a href="https://play.google.com/store/apps/details?id=com.wishbanc.funngro" class="text-[10px] font-bold tracking-widest uppercase hover:text-green-500">Get App</a>
+            <button id="menu-toggle"><i data-lucide="menu" class="w-6 h-6"></i></button>
+        </div>
+    </nav>
+
+    <div id="menu-overlay">
+        <div class="flex flex-col items-center justify-center h-full gap-6">
+            <button id="menu-close" class="absolute top-4 right-6"><i data-lucide="x"></i></button>
+            <a href="teen.html" class="text-2xl font-bold hover:text-green-500 transition">TEEN</a>
+            <a href="com.html" class="text-2xl font-bold hover:text-green-500 transition">COMPANY</a>
+            <a href="https://play.google.com/store/apps/details?id=com.wishbanc.funngro" class="text-green-500 font-bold tracking-widest uppercase text-xs">Download App</a>
+        </div>
+    </div>
+
+    <main class="pt-32 pb-16">
+        <section class="text-center mb-12 px-6">
+            <h1 class="text-4xl md:text-6xl font-bold tracking-tighter mb-4 leading-tight">
+                Smart Teenagers meet<br><span class="text-green-500">Smart Companies</span>
+            </h1>
+            <p class="text-gray-400 text-sm max-w-lg mx-auto leading-relaxed">
+                Real world experience for Teens, Gen-Z talent for Companies.
+            </p>
+        </section>
+
+        <div class="flex flex-col items-center gap-12">
+            
+            <div class="flex flex-col items-center text-center px-6">
+                <div class="hub-container">
+                    <div class="ring-pulse"></div>
+                    <div class="ring-velocity"></div>
+                    <div class="hub-node">
+                        <i data-lucide="zap" class="w-8 h-8 text-green-500 mb-1"></i>
+                        <h3 class="text-lg font-bold">Teenlancer</h3>
+                    </div>
+                </div>
+                <div class="mt-4 max-w-xs">
+                    <h2 class="text-xl font-bold mb-1">Real-World Projects</h2>
+                    <p class="text-gray-400 text-xs leading-relaxed">Earn your first income by working with real companies.</p>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center text-center px-6">
+                <div class="hub-container">
+                    <div class="ring-pulse" style="border-color: white;"></div>
+                    <div class="ring-velocity" style="border-top-color: white;"></div>
+                    <div class="hub-node">
+                        <i data-lucide="briefcase" class="w-8 h-8 text-white mb-1"></i>
+                        <h3 class="text-lg font-bold">Company</h3>
+                    </div>
+                </div>
+                <div class="mt-4 max-w-xs">
+                    <h2 class="text-xl font-bold mb-1">Talent Discovery</h2>
+                    <p class="text-gray-400 text-xs leading-relaxed">Scale your business with digital-native talent.</p>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center text-center px-6">
+                <div class="hub-container">
+                    <div class="ring-pulse"></div>
+                    <div class="ring-velocity"></div>
+                    <div class="hub-node">
+                        <i data-lucide="sparkles" class="w-8 h-8 text-green-500 mb-1"></i>
+                        <h3 class="text-lg font-bold">Shelancer</h3>
+                    </div>
+                </div>
+                <div class="mt-4 max-w-xs">
+                    <h2 class="text-xl font-bold mb-1">Work from Home</h2>
+                    <p class="text-gray-400 text-xs leading-relaxed">Flexible opportunities for women professionals.</p>
+                </div>
+            </div>
+
+            <div class="w-full max-w-3xl px-6 mt-8">
+                <div class="bg-white/[0.03] border border-white/10 rounded-[2rem] p-8 text-center">
+                    <h2 class="text-2xl font-bold mb-1">Funngro @ <span class="text-green-500">Shark Tank</span></h2>
+                    <p class="text-gray-400 text-[10px] mb-4 uppercase tracking-widest">As Seen on Sony LIV</p>
+                    <div class="rounded-2xl overflow-hidden shadow-xl border border-white/5">
+                        <iframe class="w-full aspect-video" src="https://www.youtube.com/embed/I0XgtabN8rI" frameborder="0"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <img src="sup.jpg" alt="Support" class="sup-button rounded-full">
+
+    <footer class="py-12 px-8 border-t border-white/5 bg-[#080a0f] text-center">
+        <img src="fun.jpg" alt="Logo" class="h-5 mb-4 mx-auto opacity-50">
+        <div class="flex justify-center gap-6 text-[9px] font-bold uppercase tracking-widest text-gray-500 mb-6">
+            <a href="teen.html">Teens</a>
+            <a href="com.html">Companies</a>
+            <a href="https://play.google.com/store/apps/details?id=com.wishbanc.funngro">App</a>
+        </div>
+        <p class="text-gray-700 text-[9px] font-bold uppercase tracking-[0.4em]">© 2026 Wishbanc Technologies</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        const overlay = document.getElementById('menu-overlay');
+        document.getElementById('menu-toggle').onclick = () => overlay.classList.add('active');
+        document.getElementById('menu-close').onclick = () => overlay.classList.remove('active');
+    </script>
+</body>
+</html>

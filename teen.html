@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funngro | Teenlancers - Real Money, Real Projects</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --brand-green: #2ecc71;
+            --deep-bg: #0b1521; 
+            --text-muted: #94a3b8;
+            --card-bg: #162436; 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--deep-bg); 
+            color: #ffffff;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- Navigation --- */
+        .premium-nav {
+            position: fixed;
+            top: 0; width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(11, 21, 33, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo-section { display: flex; align-items: center; gap: 10px; text-decoration: none; color: white; }
+        .logo-img { height: 35px; border-radius: 5px; }
+        .logo-text { font-size: 28px; font-weight: 900; letter-spacing: -0.07em; }
+
+        .menu-wrap { position: relative; cursor: pointer; padding: 10px; }
+        .ham-line { width: 24px; height: 2px; background: white; margin: 5px 0; border-radius: 2px; transition: 0.3s; }
+
+        .dropdown {
+            position: absolute; top: 50px; right: 0; width: 220px;
+            background: #0f1218; border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px; display: none; padding: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .dropdown a { 
+            display: block; padding: 12px 15px; color: var(--text-muted); 
+            text-decoration: none; font-size: 12px; font-weight: 800; 
+            text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.05); 
+        }
+        .dropdown a.active { color: var(--brand-green); }
+
+        /* --- Full Width Content Wrapper --- */
+        .main-container {
+            width: 100%;
+            max-width: 500px;
+            padding: 140px 25px 60px;
+        }
+
+        .hero-title { 
+            font-size: 46px; 
+            font-weight: 900; 
+            line-height: 1.1; 
+            margin-bottom: 25px; 
+            letter-spacing: 1px;
+        }
+
+        .hero-subtext { font-size: 18px; color: #fff; margin-bottom: 8px; }
+        .hero-tagline { font-size: 16px; color: var(--text-muted); margin-bottom: 30px; }
+
+        /* FIXED: Centered download group */
+        .download-group { 
+            display: flex; 
+            justify-content: center; 
+            gap: 12px; 
+            margin-bottom: 40px; 
+            width: 100%;
+        }
+        .store-badge img { height: 42px; border-radius: 8px; border: 1px solid #333; }
+
+        .sharks-container { width: 110%; margin-left: -5%; margin-bottom: 40px; }
+        .sharks-container img { width: 100%; display: block; }
+
+        /* --- Stats Card Section --- */
+        .stats-main-card {
+            background-color: var(--card-bg);
+            border-radius: 35px;
+            padding: 45px 35px;
+            margin-bottom: 50px;
+            width: 100%;
+        }
+
+        .stat-row { display: flex; align-items: center; gap: 20px; margin-bottom: 35px; }
+        .stat-row:last-child { margin-bottom: 0; }
+
+        .circle-icon {
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; flex-shrink: 0;
+        }
+
+        .bg-peach { background-color: #fce1e4; color: #000; }
+        .bg-cream { background-color: #fff9db; color: #000; }
+        .bg-cyan { background-color: #e3fafc; color: #000; }
+        .bg-mint { background-color: #e3fcf0; color: #000; }
+
+        .stat-text h2 { font-size: 30px; font-weight: 800; line-height: 1; }
+        .stat-text p { color: var(--text-muted); font-size: 14px; font-weight: 600; margin-top: 5px; }
+
+        /* --- Why Work Section Styles --- */
+        .why-work-header { margin-bottom: 35px; text-align: left; }
+        .why-work-header h2 { font-size: 28px; font-weight: 800; line-height: 1.2; margin-bottom: 12px; }
+        .why-work-header p { color: var(--text-muted); font-size: 15px; line-height: 1.5; font-weight: 500; }
+
+        .benefit-item {
+            position: relative;
+            background: var(--card-bg);
+            border-radius: 28px;
+            padding: 30px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .benefit-icon {
+            width: 55px; height: 55px;
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; margin-bottom: 20px;
+        }
+
+        .benefit-item h3 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+        .benefit-item p { color: var(--text-muted); font-size: 14px; font-weight: 600; line-height: 1.4; }
+
+        /* Unique Accents & Background Shapes */
+        .item-income .benefit-icon { background: #fce1e4; color: #d81b60; }
+        .item-passion .benefit-icon { background: #fff9db; color: #fbc02d; }
+        .item-learning .benefit-icon { background: #e3fafc; color: #1976d2; }
+        .item-cert .benefit-icon { background: #e3fcf0; color: #2ecc71; }
+
+        .benefit-item::after {
+            content: "";
+            position: absolute; bottom: -20px; right: -20px;
+            width: 100px; height: 100px; border-radius: 50%; opacity: 0.1;
+        }
+        .item-income::after { background: #d81b60; }
+        .item-passion::after { background: #fbc02d; }
+        .item-learning::after { background: #1976d2; }
+        .item-cert::after { background: #2ecc71; }
+
+    </style>
+</head>
+<body>
+
+    <nav class="premium-nav">
+        <a href="teen.html" class="logo-section">
+            <img src="fun.jpg" alt="Logo" class="logo-img">
+            <span class="logo-text">funngro</span>
+        </a>
+        <div class="menu-wrap" id="menuToggle">
+            <div class="ham-line"></div>
+            <div class="ham-line"></div>
+            <div class="ham-line"></div>
+            <div class="dropdown" id="menuDropdown">
+                <a href="index.html">Home</a>
+                <a href="teen.html" class="active">Teens</a>
+                <a href="com.html">Companies</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <h1 class="hero-title">TEENLANCERS</h1>
+        
+        <p class="hero-subtext">Real companies, real projects, real earnings and real money</p>
+        <p class="hero-tagline">Smart opportunities for the smart generation</p>
+
+        <div class="download-group">
+            <a href="#" class="store-badge"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Play Store"></a>
+            <a href="#" class="store-badge"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="App Store"></a>
+        </div>
+
+        <div class="sharks-container">
+            <img src="sharks.png" alt="Shark Tank India Featured">
+        </div>
+
+        <div class="stats-main-card">
+            <div class="stat-row">
+                <div class="circle-icon bg-peach"><i class="fa-solid fa-users-viewfinder"></i></div>
+                <div class="stat-text">
+                    <h2>4,000+</h2>
+                    <p>Companies</p>
+                </div>
+            </div>
+
+            <div class="stat-row">
+                <div class="circle-icon bg-cream"><i class="fa-solid fa-layer-group"></i></div>
+                <div class="stat-text">
+                    <h2>12</h2>
+                    <p>Categories</p>
+                </div>
+            </div>
+
+            <div class="stat-row">
+                <div class="circle-icon bg-cyan"><i class="fa-solid fa-id-card-clip"></i></div>
+                <div class="stat-text">
+                    <h2>50,00,000+</h2>
+                    <p>Teenlancers</p>
+                </div>
+            </div>
+
+            <div class="stat-row">
+                <div class="circle-icon bg-mint"><i class="fa-solid fa-briefcase"></i></div>
+                <div class="stat-text">
+                    <h2>1000+</h2>
+                    <p>Live projects</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="why-work-header">
+            <h2>Why work in your teenage?</h2>
+            <p>Warren Buffet, Bill Gates, Steve Jobs, all started working in their Teens, do you need a better reason?</p>
+        </div>
+
+        <div class="benefit-item item-income">
+            <div class="benefit-icon"><i class="fa-solid fa-wallet"></i></div>
+            <h3>First income</h3>
+            <p>Work with real companies and Earn money</p>
+        </div>
+
+        <div class="benefit-item item-passion">
+            <div class="benefit-icon"><i class="fa-solid fa-heart"></i></div>
+            <h3>Passion</h3>
+            <p>Make your passion as your profession</p>
+        </div>
+
+        <div class="benefit-item item-learning">
+            <div class="benefit-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h3>Learning</h3>
+            <p>Experiential Learning by working on real projects</p>
+        </div>
+
+        <div class="benefit-item item-cert">
+            <div class="benefit-icon"><i class="fa-solid fa-certificate"></i></div>
+            <h3>Certification</h3>
+            <p>Build your profile by getting experience certificates</p>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menuToggle');
+            const menuDropdown = document.getElementById('menuDropdown');
+
+            // Dropdown Toggle Logic
+            menuToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isVisible = menuDropdown.style.display === 'block';
+                menuDropdown.style.display = isVisible ? 'none' : 'block';
+            });
+
+            document.addEventListener('click', () => {
+                menuDropdown.style.display = 'none';
+            });
+            
+            // Benefit card scroll appearance
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.benefit-item').forEach(item => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                item.style.transition = 'all 0.5s ease-out';
+                observer.observe(item);
+            });
+        });
+    </script>
+  <style>
+    /* Section Header Styles */
+    .categories-header {
+        margin-top: 60px;
+        margin-bottom: 30px;
+        text-align: center;
+        background: #162436;
+        padding: 40px 20px;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .categories-header h2 {
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .categories-header p {
+        color: #94a3b8;
+        font-size: 15px;
+        line-height: 1.6;
+        font-weight: 500;
+    }
+
+    /* 2x2 Grid Layout */
+    .categories-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 40px;
+    }
+
+    .category-card {
+        background: #162436;
+        border-radius: 20px;
+        padding: 25px 15px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: transform 0.3s ease;
+    }
+
+    .category-card:hover {
+        transform: translateY(-5px);
+        border-color: #2ecc71;
+    }
+
+    .cat-icon-wrapper {
+        font-size: 32px;
+        color: #add8e6; /* Light blue icons as seen in screenshots */
+    }
+
+    .category-card span {
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.3;
+        color: #ffffff;
+    }
+</style>
+
+<div class="categories-header">
+    <h2>Project Categories</h2>
+    <p>Hundreds of live project in each category. Register for categories of your choice in Funngro App and start working with companies.</p>
+</div>
+
+<div class="categories-grid">
+    <div class="category-card">
+        <div class="cat-icon-wrapper"><i class="fa-solid fa-bullhorn"></i></div>
+        <span>Social media marketing</span>
+    </div>
+    <div class="category-card">
+        <div class="cat-icon-wrapper"><i class="fa-solid fa-circle-play"></i></div>
+        <span>Video Creation</span>
+    </div>
+
+    <div class="category-card">
+        <div class="cat-icon-wrapper"><i class="fa-solid fa-window-maximize"></i></div>
+        <span>Website Design</span>
+    </div>
+    <div class="category-card">
+        <div class="cat-icon-wrapper"><i class="fa-solid fa-mobile-screen-button"></i></div>
+        <span>Influencer Marketing</span>
+    </div>
+
+    <div class="category-card">
+        <div class="cat-icon-wrapper"><i class="fa-solid fa-code"></i></div>
+        <span>Mobile App Development</span>
+    </div>
+    <div class="category-card">
+        <div class="cat-icon-wrapper"><i class="fa-solid fa-user-tie"></i></div>
+        <span>Campus Ambassador</span>
+    </div>
+
+    <div class="category-card">
+        <div class="cat-icon-wrapper"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+        <span>Research & Survey</span>
+    </div>
+    <div class="category-card">
+        <div class="cat-icon-wrapper"><i class="fa-solid fa-database"></i></div>
+        <span>Data Entry</span>
+    </div>
+
+    <div class="category-card">
+        <div class="cat-icon-wrapper"><i class="fa-solid fa-microphone-lines"></i></div>
+        <span>Voice Over</span>
+    </div>
+    <div class="category-card">
+        <div class="cat-icon-wrapper"><i class="fa-solid fa-pen-nib"></i></div>
+        <span>Content Writing</span>
+    </div>
+</div>
+  <style>
+    .trusted-header {
+        margin-top: 100px;
+        text-align: center;
+        margin-bottom: 50px;
+        width: 100%;
+    }
+
+    .trusted-header h2 {
+        font-size: 36px;
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .trusted-header p {
+        color: #94a3b8;
+        font-size: 16px;
+        line-height: 1.6;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    /* Large Logo Container Box */
+    .logo-box {
+        background: #162436;
+        border-radius: 28px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        margin-bottom: 40px;
+        overflow: hidden;
+        width: 100%; /* Makes the box wide */
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .logo-box-title {
+        background: #334155;
+        padding: 20px;
+        text-align: center;
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        color: #ffffff;
+    }
+
+    .logo-grid {
+        padding: 60px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Centers items horizontally */
+        justify-content: center; /* Centers items vertically */
+        gap: 60px; /* More space between logos */
+        /* Replicating the diagonal dark overlay from screenshots */
+        background: linear-gradient(165deg, #162436 50%, #0f172a 50%);
+        text-align: center; /* Centers text alignment */
+    }
+
+    .logo-item {
+        max-width: 220px; /* Larger logo size */
+        height: auto;
+        filter: brightness(0) invert(1);
+        opacity: 0.9;
+    }
+
+    /* Text-based Logos Styled for Center Alignment */
+    .brand-text {
+        color: #ffffff;
+        text-align: center;
+        width: 100%;
+        display: block;
+    }
+</style>
+
+<div class="trusted-header">
+    <h2>We are Trusted by</h2>
+    <p>Thousand of companies and partners working with Funngro to find smart talent</p>
+</div>
+
+<div class="logo-box">
+    <div class="logo-box-title">Companies</div>
+    <div class="logo-grid">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/23/CarDekho_logo._September_2023.svg" alt="CarDekho" class="logo-item">
+        <div class="brand-text" style="font-size: 28px; font-weight: 900;">ENERZY SOLAR</div>
+        <div class="brand-text" style="font-size: 32px; font-weight: 800; letter-spacing: -1px;">tarrakki</div>
+        <div class="brand-text" style="font-size: 30px; font-weight: 900;">StockPe</div>
+    </div>
+</div>
+
+<div class="logo-box">
+    <div class="logo-box-title">Partners</div>
+    <div class="logo-grid">
+        <div class="brand-text">
+            <i class="fa-solid fa-users-gear" style="font-size: 50px; margin-bottom: 10px;"></i>
+            <div style="font-size: 14px; font-weight: 800; line-height: 1.4;">MEDIA & ENTERTAINMENT<br>SKILLS COUNCIL</div>
+        </div>
+        <div class="brand-text" style="font-size: 20px; font-weight: 700;">AIC-PINNACLE<br><span style="font-size: 11px; opacity: 0.8;">ENTREPRENEURSHIP FORUM</span></div>
+        <div class="brand-text" style="font-size: 28px; font-weight: 900;">QAPITA</div>
+        <div class="brand-text" style="font-size: 24px; font-weight: 400; letter-spacing: 4px;">HEADSTART</div>
+    </div>
+</div>
+
+<div class="logo-box">
+    <div class="logo-box-title">Companies</div>
+    <div class="logo-grid">
+        <div class="brand-text" style="font-size: 32px; font-weight: 900;">Legacynext</div>
+        <div class="brand-text" style="font-size: 36px; font-weight: 900;">Two99</div>
+        <div class="brand-text" style="font-size: 24px; font-weight: 800; border: 2px solid white; padding: 10px 25px; border-radius: 50px; width: fit-content; margin: 0 auto;">MONECH</div>
+        <div class="brand-text" style="font-size: 30px; font-weight: 900;">ECO365</div>
+        <div class="brand-text" style="font-size: 26px; font-weight: 300; letter-spacing: 5px;">GROW P<span style="color: #2ecc71;">▲</span>RTNER</div>
+    </div>
+</div>
+  <style>
+    .shark-tank-section {
+        margin-top: 80px;
+        text-align: left;
+        padding: 0 10px;
+    }
+
+    .shark-tank-section h2 {
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 20px;
+        color: #ffffff;
+    }
+
+    .shark-tank-section p {
+        color: #94a3b8;
+        font-size: 16px;
+        line-height: 1.5;
+        margin-bottom: 30px;
+        max-width: 90%;
+    }
+
+    /* Video Container */
+    .video-container {
+        position: relative;
+        width: 100%;
+        border-radius: 15px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        aspect-ratio: 16 / 9;
+        margin-bottom: 25px;
+    }
+
+    .video-container iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    /* Carousel Controls (Visual only as per screenshot) */
+    .carousel-controls {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 10px;
+    }
+
+    .control-btn {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: #ffffff;
+        color: #162436;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        cursor: pointer;
+        border: none;
+    }
+</style>
+
+<section class="shark-tank-section">
+    <h2>Funngro @ Shark Tank</h2>
+    <p>Lakhs of Teens love Funngro, Hundreds of Companies love Funngro and now Sharks also loved Funngro</p>
+
+    <div class="video-container">
+        <iframe 
+            src="https://youtu.be/I0XgtabN8rI?si=TqleGE2gD9M4Yhy6" 
+            title="Funngro - Shark Tank" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <div class="carousel-controls">
+        <button class="control-btn"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="control-btn"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+</section>
+  
+  <style>
+    .earning-section {
+        margin-top: 120px; /* Increased top margin for better breathing room */
+        padding: 0 25px;
+        margin-bottom: 100px;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .earning-header {
+        text-align: center;
+        margin-bottom: 80px;
+    }
+
+    .earning-header h2 {
+        font-size: 38px;
+        font-weight: 800;
+        margin-bottom: 20px;
+        letter-spacing: -0.5px;
+    }
+
+    .earning-header p {
+        color: #94a3b8;
+        font-size: 18px;
+        line-height: 1.6;
+        max-width: 450px;
+        margin: 0 auto;
+    }
+
+    /* Timeline Container */
+    .timeline {
+        position: relative;
+        max-width: 500px;
+        margin: 0 auto;
+        padding-bottom: 20px;
+    }
+
+    /* Vertical Dashed Line - Full Height */
+    .timeline::before {
+        content: '';
+        position: absolute;
+        left: 40px; 
+        top: 10px;
+        bottom: 10px;
+        width: 2px;
+        border-left: 3px dashed rgba(30, 41, 59, 0.8);
+        z-index: 1;
+    }
+
+    .step-item {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: 35px;
+        margin-bottom: 100px; /* Increased gap for a "longer" feel */
+        z-index: 2;
+        transition: transform 0.3s ease;
+    }
+
+    .step-item:hover {
+        transform: translateX(10px);
+    }
+
+    /* Number Circle with Pulse Effect */
+    .step-number {
+        width: 80px;
+        height: 80px;
+        background: #00a86b; 
+        border: 5px solid #0f172a; 
+        box-shadow: 0 0 0 3px rgba(0, 168, 107, 0.3); /* Outer glow ring */
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        font-weight: 900;
+        color: #ffffff;
+        flex-shrink: 0;
+    }
+
+    .step-content {
+        padding-top: 15px;
+    }
+
+    .step-content h3 {
+        font-size: 24px;
+        font-weight: 800;
+        margin-bottom: 12px;
+        color: #ffffff;
+    }
+
+    .step-content p {
+        color: #94a3b8;
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    /* Animated Downward Arrows */
+    .step-arrow {
+        position: absolute;
+        left: 31px;
+        bottom: -65px;
+        color: #00a86b;
+        font-size: 24px;
+        opacity: 0.6;
+    }
+
+    /* Last item adjustment */
+    .step-item:last-child {
+        margin-bottom: 0;
+    }
+</style>
+
+<section class="earning-section">
+    <div class="earning-header">
+        <h2>Earning with Funngro</h2>
+        <p>Simple steps to earn income by working with real companies on project basis</p>
+    </div>
+
+    <div class="timeline">
+        <div class="step-item">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h3>Register</h3>
+                <p>Register for Earning on Funngro app, select your area of interest and set up your account.</p>
+            </div>
+            <div class="step-arrow"><i class="fa-solid fa-chevron-down"></i></div>
+        </div>
+
+        <div class="step-item">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h3>Complete Profile</h3>
+                <p>Add details about your interests, experience and past work to attract top companies.</p>
+            </div>
+            <div class="step-arrow"><i class="fa-solid fa-chevron-down"></i></div>
+        </div>
+
+        <div class="step-item">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h3>Finish first project</h3>
+                <p>Complete your initial project to showcase your unique skills and receive your first payment.</p>
+            </div>
+            <div class="step-arrow"><i class="fa-solid fa-chevron-down"></i></div>
+        </div>
+
+        <div class="step-item">
+            <div class="step-number">4</div>
+            <div class="step-content">
+                <h3>Apply to companies</h3>
+                <p>Browse hundreds of live projects from companies waiting for your talent. Start applying today!</p>
+            </div>
+            <div class="step-arrow"><i class="fa-solid fa-chevron-down"></i></div>
+        </div>
+
+        <div class="step-item">
+            <div class="step-number">5</div>
+            <div class="step-content">
+                <h3>Start Earning</h3>
+                <p>Complete real-world projects, build your professional portfolio, and earn money plus certificates.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+  <style>
+    /* FAQ Section Styles */
+    .faq-section {
+        margin-top: 100px;
+        padding: 0 20px;
+    }
+
+    .faq-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .faq-header h2 {
+        font-size: 34px;
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .faq-header p {
+        color: #94a3b8;
+        font-size: 16px;
+        max-width: 320px;
+        margin: 0 auto;
+    }
+
+    .faq-container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 40px;
+    }
+
+    .faq-item {
+        background: #334155;
+        border-radius: 12px;
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+    }
+
+    .faq-item span {
+        font-size: 18px;
+        font-weight: 600;
+        color: #ffffff;
+    }
+
+    .view-more-card {
+        background: #334155;
+        border-radius: 20px;
+        padding: 40px 25px;
+        margin-bottom: 80px;
+    }
+
+    .view-more-card p {
+        color: #94a3b8;
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .view-more-card h3 {
+        font-size: 22px;
+        font-weight: 800;
+        line-height: 1.3;
+        margin-bottom: 25px;
+    }
+
+    .btn-faq {
+        background: #2ecc71;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 50px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        font-weight: 700;
+    }
+
+    /* Brand Mission Styles */
+    .brand-story {
+        text-align: left;
+        padding: 0 10px;
+        margin-bottom: 100px;
+    }
+
+    .word-cloud-img {
+        width: 100%;
+        max-width: 350px;
+        display: block;
+        margin: 0 auto 50px auto;
+    }
+
+    .brand-story h2 {
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 30px;
+        line-height: 1.2;
+    }
+
+    .brand-story .highlight-fun { color: #2ecc71; }
+    .brand-story .highlight-grow { color: #2ecc71; }
+
+    .brand-story p {
+        color: #94a3b8;
+        font-size: 17px;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    .mission-statement {
+        margin-top: 40px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        padding-top: 30px;
+    }
+
+    .exec-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+        color: #ffffff;
+        font-size: 18px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .exec-link i { color: #0077b5; font-size: 24px; }
+
+    .be-independent {
+        color: #2ecc71;
+        font-size: 20px;
+        font-weight: 900;
+        letter-spacing: 1px;
+        margin-top: 40px;
+        text-transform: uppercase;
+    }
+</style>
+
+<section class="faq-section">
+    <div class="faq-header">
+        <h2>Frequently Asked Questions</h2>
+        <p>Part of being successful is asking the right questions and listening to the answers</p>
+    </div>
+
+    <div class="faq-container">
+        <div class="faq-item">
+            <span>How can I start earning money?</span>
+            <i class="fa-solid fa-plus"></i>
+        </div>
+        <div class="faq-item">
+            <span>Why should Teens work?</span>
+            <i class="fa-solid fa-plus"></i>
+        </div>
+        <div class="faq-item">
+            <span>What kind of work can I do?</span>
+            <i class="fa-solid fa-plus"></i>
+        </div>
+    </div>
+
+    <div class="view-more-card">
+        <p>Have a Question?</p>
+        <h3>Check out our answers to frequently asked questions</h3>
+        <a href="#" class="btn-faq">View More FAQs <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+</section>
+
+<section class="brand-story">
+    <img src="f.png" alt="Funngro Word Cloud" class="word-cloud-img">
+    
+    <h2>The name says it all.<br>"Its <span class="highlight-fun">Fun</span> to <span class="highlight-grow">Grow</span>"</h2>
+    
+    <p>Funngro is built by educators, Tech enthusiasts, IIM alumni, Finance experts but most importantly by Loving parents. We are thankful to those mentors who helped us in early stage of our lives and Funngro is our effort to give back to the society. Funngro is a mission to enable Teenagers to become Financially empowered and grow up to be responsible citizens.</p>
+    
+    <div class="mission-statement">
+        <p><strong>Mission</strong> - Enable Smart Teenagers and Smart Companies to realize their full potentials</p>
+        
+        <a href="#" class="exec-link">Payal Jain, CEO <i class="fa-brands fa-linkedin"></i></a>
+        <a href="#" class="exec-link">Anik Jain, CGO <i class="fa-brands fa-linkedin"></i></a>
+        
+        <div class="be-independent">BE INDEPENDENT BEFORE 18!</div>
+    </div>
+</section>
+
+  <style>
+    /* Testimonials Section */
+    .testimonials-section {
+        padding: 80px 20px;
+        width: 100%;
+        max-width: 500px;
+        text-align: center;
+    }
+
+    .testimonials-section h2 {
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .testimonials-section .sub-text {
+        color: #94a3b8;
+        font-size: 16px;
+        margin-bottom: 40px;
+        line-height: 1.5;
+    }
+
+    /* Testimonial Card Styling */
+    .testimonial-card {
+        background: transparent;
+        border: 2px solid #2ecc71; /* Green border from screenshot */
+        border-radius: 25px;
+        padding: 30px 20px;
+        text-align: left;
+        margin-bottom: 30px;
+        position: relative;
+    }
+
+    .user-profile {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 20px;
+        align-items: center;
+    }
+
+    .user-profile img {
+        width: 100px;
+        height: 100px;
+        border-radius: 12px;
+        object-fit: cover;
+    }
+
+    .user-info h4 {
+        color: #2ecc71;
+        font-size: 22px;
+        font-weight: 800;
+        margin-bottom: 4px;
+    }
+
+    .user-info p {
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+    .quote-text {
+        color: #ffffff;
+        font-size: 18px;
+        line-height: 1.6;
+        font-weight: 500;
+    }
+
+    .slider-controls {
+        display: flex;
+        justify-content: center;
+        gap: 50px;
+        margin-top: 30px;
+    }
+
+    .slider-controls i {
+        font-size: 35px;
+        cursor: pointer;
+    }
+
+    .arrow-left { color: #ffffff; opacity: 0.5; }
+    .arrow-right { color: #2ecc71; }
+
+    /* Footer Styles */
+    footer {
+        padding: 60px 25px 40px 25px;
+        text-align: center;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        width: 100%;
+        background-color: #0b1521;
+    }
+
+    .footer-logo {
+        width: 160px;
+        border-radius: 12px;
+        margin-bottom: 40px;
+    }
+
+    .footer-links-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-bottom: 45px;
+    }
+
+    .footer-links-grid a {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .footer-mission-text {
+        color: #94a3b8;
+        font-size: 15px;
+        line-height: 1.6;
+        margin-bottom: 45px;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .download-app-footer {
+        text-align: left;
+        margin-bottom: 40px;
+    }
+
+    .download-app-footer h4 {
+        font-size: 18px;
+        font-weight: 800;
+        margin-bottom: 20px;
+    }
+
+    .footer-badge-row {
+        display: flex;
+        gap: 12px;
+    }
+
+    .footer-badge-row img {
+        height: 48px;
+        border: 1.5px solid #2ecc71;
+        border-radius: 8px;
+    }
+
+    .social-icons-row {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        font-size: 24px;
+        margin-bottom: 40px;
+    }
+
+    .social-icons-row a { color: #ffffff; }
+
+    .copyright-text {
+        color: #94a3b8;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .copyright-text span { color: #2ecc71; font-weight: 700; }
+</style>
+
+<section class="testimonials-section">
+    <h2>Happy Funngro Members</h2>
+    <p class="sub-text">Thousands of your friends are on Funngro and their lives are changing for better. Read on for real stories</p>
+
+    <div class="testimonial-card">
+        <div class="user-profile">
+            <img src="pooja.jpg" alt="Pooja Jalori">
+            <div class="user-info">
+                <h4>Pooja Jalori</h4>
+                <p>Social Media marketing, Content writing</p>
+            </div>
+        </div>
+        <p class="quote-text">Helped me to earn through my skills. Happy to work with companies.</p>
+    </div>
+
+    <div class="slider-controls">
+        <i class="fa-solid fa-long-arrow-left arrow-left"></i>
+        <i class="fa-solid fa-long-arrow-right arrow-right"></i>
+    </div>
+</section>
+
+<footer>
+    <img src="fun.jpg" alt="Funngro Logo" class="footer-logo">
+
+    <div class="footer-links-grid">
+        <a href="#">Home</a> <a href="#">About</a> <a href="#">Blogs</a>
+        <a href="#">FAQs</a> <a href="#">Careers</a> <a href="#">Investors</a>
+        <a href="#">Login</a> <a href="#">Contact Us</a> <a href="#">Privacy Policy</a>
+        <a href="#" style="grid-column: span 3;">Terms & Conditions</a>
+    </div>
+
+    <p class="footer-mission-text">Enable Smart Teenagers and Smart Companies to realize their full potentials. It's fun to grow.</p>
+
+    <div class="download-app-footer">
+        <h4>Download App</h4>
+        <div class="footer-badge-row">
+            <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Play Store"></a>
+            <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="App Store"></a>
+        </div>
+    </div>
+
+    <div class="social-icons-row">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-discord"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+
+    <p class="copyright-text">
+        ©All Copyrights reserved 2026 By <span>FUNNGRO</span><br>
+        <span>Wishbanc Technologies Private Limited</span>
+    </p>
+</footer>
+  
+  
+</body>
+</html>
